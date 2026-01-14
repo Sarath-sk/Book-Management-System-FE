@@ -1,0 +1,32 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.navigation{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 4rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: white;
+    align-items: center;
+    text-align: center;
+    align-content: center;
+}
+
+.nav-item{
+    display: flex;
+    flex-direction: row;
+    padding: 0 2.5rem;
+    cursor: pointer;
+}
+
+button{
+    width: 5rem;
+    height: 2rem;
+}

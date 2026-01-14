@@ -1,0 +1,31 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.side-bar{
+    position: fixed;
+    left: 0;
+    top: 4rem;
+    height: 100vh;
+    background-color: #1E293B;
+
+}
+
+.side-nav-items{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.side-nav-items > *{
+    padding: 2rem;
+    border-bottom: 1px solid grey;
+    border-top: 1px solid grey;
+    text-decoration: none;
+    width: 10rem;
+    color: white;
+}

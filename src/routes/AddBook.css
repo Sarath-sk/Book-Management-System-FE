@@ -1,0 +1,12 @@
+.add-book-form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+    justify-content: center;
+    align-items: center;  
+}
+
+.add-book-form > *{
+    width: 25rem;
+    height: 2rem;
+}

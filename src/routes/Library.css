@@ -1,0 +1,66 @@
+.library-content{
+    display: grid;
+    margin: 1rem 1rem;
+    grid-template-columns: auto auto auto;
+    gap: 1rem;
+}
+
+.library-content > *{
+    border: 1px solid black;
+    width: 25rem;
+    height: 15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    background-color: white;
+    border-radius: 5px;
+}
+
+.admin-actions{
+    display: flex;
+    gap: 10px;
+}
+
+.library-main{
+    position: fixed;
+    top: 4rem;
+    left: 10rem;
+    height: 100vh;
+    width: 85vw
+}
+
+.book-image{
+    width: 6rem;
+    height: 6rem;
+}
+
+.library-action{
+    width: 7rem;
+}
+
+.admin-action{
+    display: flex;
+    justify-content: right;
+}
+
+.delete-modal{
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    gap: 10px;
+    align-items: center;
+    align-content: center;
+}
+
+.delete-modal > button{
+    width: 5rem;
+    height: 2.5rem;
+    margin: 0;
+}
+
+.update-modal{
+    display: flex;
+    flex-direction: column;
+}

@@ -1,0 +1,36 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.body-box{
+    position: fixed;
+    top: 4rem;
+    left: 10rem;
+    height: 90vh;
+    width: 85vw
+}
+
+.body-container{
+    margin: 1rem 1rem;
+}
+
+.user-profile{
+    display: flex;
+    flex-direction: column;
+}
+
+.cards-section{
+    margin: 1rem;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2rem;
+    border-radius: 5px;
+}
+
+.cards-section > *{
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: white;
+}
