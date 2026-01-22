@@ -1,36 +1,39 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.body-box {
+  width: 100%; /* Occupy 100% of the dashboard-content parent */
+  display: block; /* Remove flex if you want standard top-to-bottom flow */
 }
 
-.body-box{
-    position: fixed;
-    top: 4rem;
-    left: 10rem;
-    height: 90vh;
-    width: 85vw
+.body-container {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
-.body-container{
-    margin: 1rem 1rem;
+.user-profile {
+  text-align: left; /* Align name to the far left */
 }
 
-.user-profile{
-    display: flex;
-    flex-direction: column;
-}
-
-.cards-section{
-    margin: 1rem;
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 2rem;
-    border-radius: 5px;
+.cards-section {
+  display: grid;
+  /* repeat(auto-fill) makes cards stay on the left until a row is full */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
 }
 
 .cards-section > *{
-    border: 1px solid black;
-    border-radius: 5px;
     background-color: white;
+    padding: 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quote-card{
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  padding: 1rem;
+  text-align: center;
 }

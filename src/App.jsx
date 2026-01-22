@@ -4,6 +4,11 @@ import SignUpPage from "./routes/SignUpPage";
 import Home from "./routes/Home";
 import LibraryPage from "./routes/Library";
 import DashboardLayout from "./Layouts/DashboardLayout";
+import UserDirectoryPage from "./routes/UserDirectory";
+import IssuedBooks from "./routes/IssuedBooks";
+import SystemSettings from "./routes/SystemSettings";
+import ReadingHistory from "./routes/ReadingHistory";
+import ProfileSettings from "./routes/ProfileSettings";
 
 function App() {
   const token = localStorage.getItem("token");
@@ -23,7 +28,12 @@ function App() {
         {/* Protected routes with dashboard */}
         <Route element={token?<DashboardLayout/>:<Navigate to="/login"/>}>
             <Route index element={<Home/>}/>
-            <Route path="/library" element={<LibraryPage/>}/>
+            <Route path="/explore" element={<LibraryPage/>}/>
+            <Route path="/users" element={<UserDirectoryPage/>}/>
+            <Route path="/transactions" element={<IssuedBooks/>}/>
+            <Route path="/system-settings" element={<SystemSettings/>}/>
+            <Route path="/reading-history" element={<ReadingHistory/>}/>
+            <Route path="/profile-settings" element={<ProfileSettings/>}/>
         </Route>
       </Routes>
     </BrowserRouter>

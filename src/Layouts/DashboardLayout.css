@@ -1,39 +1,41 @@
-html,
-body {
-  height: 100%;
+html, body {
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  box-sizing: border-box;
+  background-color: #f8fafc; /* Light grey background for the app */
 }
 
 .dashboard-layout {
   display: flex;
   height: 100vh;
-  overflow: hidden;
+  width: 100vw;
+  overflow: hidden; /* Keeps the sidebar and topbar from moving */
 }
 
 .dashboard-main {
-  flex: 1;
+  flex: 1; /* This forces the area to expand to the far right edge */
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  margin-left: 200px; /* Must match your Sidebar width exactly */
+  min-width: 0;
 }
 
 .dashboard-content {
-  padding: 20px;
-  background-color: #f9fafb;
+  margin-top: 4rem; /* Must match your TopNav height exactly */
   flex: 1;
-  overflow-y: auto;
+  padding: 1rem; /* Padding inside the white area */
+  overflow-y: auto; /* This makes the white area scrollable if content is long */
 }
 
-.side-nav {
-  width: 240px;
-  height: 100vh;
-  background-color: #0f172a;
-  color: white;
-}
+/* --- Responsive Layout Adjustments --- */
 
-.top-nav {
-  height: 60px;
-  flex-shrink: 0;
+@media (max-width: 768px) {
+  .dashboard-main {
+    margin-left: 0; /* No side margin because Nav is at bottom */
+  }
+
+  .dashboard-content {
+    margin-top: 4rem; /* Still need space for TopNav */
+    padding: 16px;
+  }
 }

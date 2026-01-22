@@ -1,31 +1,67 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-.side-bar{
+.side-bar {
     position: fixed;
     left: 0;
     top: 4rem;
-    height: 100vh;
+    height: calc(100vh - 4rem); /* Occupies full height minus top bar */
+    width: 200px;               /* Fixed width for desktop */
     background-color: #1E293B;
-
+    transition: width 0.3s ease; /* Smooth transition */
+    overflow-y: auto;
 }
 
-.side-nav-items{
+.side-nav-items {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
 }
 
-.side-nav-items > *{
-    padding: 2rem;
-    border-bottom: 1px solid grey;
-    border-top: 1px solid grey;
+.side-nav-items > * {
+    padding: 1.5rem;
+    border-bottom: 1px solid #334155;
     text-decoration: none;
-    width: 10rem;
     color: white;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.side-nav-items > *:hover {
+    background-color: #334155;
+}
+
+/* Active Link Styling (React Router NavLink automatically adds .active) */
+.side-nav-items > .active {
+    background-color: #384455;
+    border-left: 4px solid #3b82f6;
+}
+
+/* --- Responsive Adjustments --- */
+
+/* For Tablets (Shrink the sidebar) */
+@media (max-width: 1024px) {
+    .side-bar {
+        width: 200px;
+    }
+}
+
+/* For Mobile (Transform to a bottom navigation or hide) */
+@media (max-width: 768px) {
+    .side-bar {
+        top: auto;
+        bottom: 0;      /* Move to bottom of screen */
+        width: 100%;    /* Full width */
+        height: auto;   /* Height based on content */
+    }
+
+    .side-nav-items {
+        flex-direction: row; /* Horizontal layout for mobile */
+        justify-content: space-around;
+    }
+
+    .side-nav-items > * {
+        padding: 1rem 0.5rem;
+        border-bottom: none;
+        border-top: 1px solid #334155;
+        font-size: 0.8rem; /* Smaller text for mobile */
+        flex: 1;
+        text-align: center;
+    }
 }

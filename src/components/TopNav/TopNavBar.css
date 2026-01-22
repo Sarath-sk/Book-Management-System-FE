@@ -1,32 +1,81 @@
-*{
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.navigation{
+.navigation {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%; /* Changed from 100vw to 100% to avoid horizontal scroll issues */
     height: 4rem;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    background-color: white;
     align-items: center;
-    text-align: center;
-    align-content: center;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Added shadow for depth */
+    z-index: 1000; /* Ensures it stays above other content */
+    padding: 0 1rem;
 }
 
-.nav-item{
+.nav-item {
     display: flex;
-    flex-direction: row;
-    padding: 0 2.5rem;
-    cursor: pointer;
+    align-items: center;
+    white-space: nowrap; /* Prevents text wrapping */
 }
 
-button{
-    width: 5rem;
-    height: 2rem;
+/* Specific styling for the title */
+.nav-item h2 {
+    font-size: 1.5rem;
+    color: #1E293B;
+}
+
+.seconday-btn {
+    width: 6rem;
+    height: 2.5rem;
+    cursor: pointer;
+    background-color: #ef4444; /* Standard logout red */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.seconday-btn:hover {
+    background-color: #dc2626;
+}
+
+.logo{
+    width: 4rem;
+    height: 4rem;
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 768px) {
+    .nav-item {
+        padding: 0 0.5rem; /* Reduce padding on mobile */
+    }
+
+    .nav-item h2 {
+        font-size: 1.1rem; /* Shrink title size */
+    }
+}
+
+@media (max-width: 480px) {
+    /* Hide the full title on very small screens to save space */
+    .nav-item h2 {
+        display: none; 
+    }
+    
+    /* Optionally show a shorter version or just the logo */
+    .nav-item:nth-child(2)::after {
+        content: "BMS"; /* Abbreviation for mobile */
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
 }

@@ -21,11 +21,6 @@ const SignUpPage = () =>{
         }catch(error){
             setError(error.response?.data?.message);
             console.error(error.response?.data?.message || "Registration failed");
-            // formData.name="";
-            // formData.email="";
-            // formData.password="";
-            // formData.gender="";
-            // formData.phoneNumber="";
         }
         
     }

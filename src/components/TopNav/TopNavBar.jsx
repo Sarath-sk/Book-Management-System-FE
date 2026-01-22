@@ -10,12 +10,13 @@ const TopNavBar = () =>{
     const handleLogout = () =>{
         navigate("/login");
         localStorage.removeItem("token");
+        localStorage.removeItem("userId");
     }
 
     return(
         <div className="navigation">
             <div className="nav-item">
-                <p>Logo</p>
+                <img src="/Logo.png" alt="Book Management System" className="logo"/>
             </div>
             <div className="nav-item">
                 <h2>Book Management System</h2>

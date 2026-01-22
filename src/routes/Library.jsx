@@ -45,6 +45,23 @@ const LibraryPage = () => {
     }
   }
 
+  // Borrow book by book id
+  const borrowBookByBookId = async (bookId) =>{
+    try{
+      await axios.post(`http://localhost:4000/transactions/borrow/${bookId}`,{},
+        {
+          headers:{
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
+      alert("Book has been borrowed successfully..!!");
+      refreshBooks();
+    }catch(error){
+      console.error(error.response?.data?.message);
+    }
+  } 
+
 
   return (
     <div className="library-main">
@@ -81,6 +98,7 @@ const LibraryPage = () => {
               <button
                 className="primary-btn library-action"
                 disabled={book.stock === 0}
+                onClick={()=>borrowBookByBookId(book._id)}
               >
                 {book.stock === 0 ? "Out of Stock" : "Borrow"}
               </button>

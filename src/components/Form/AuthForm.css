@@ -1,57 +1,118 @@
-*{
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.auth-form{
+/* Container for the form - centered on page */
+.auth-form {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    align-content: center;
-    border-radius: 5px;
-    margin-top: 5rem;
-    padding: 4rem;
-    gap: 1rem;
-    background-color:#FFFFFF;
+    
+    /* Responsive Width */
+    width: 100%;
+    max-width: 450px; /* Limits size on desktop */
+    margin: 2rem auto; /* Centers the form horizontally */
+    
+    padding: 2.5rem; /* Reduced padding for better mobile fit */
+    gap: 1.2rem;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-.form-group > input {
-    height: 3rem;
-    width: 25rem;
-    padding: 1rem;
-    border-radius: 5px;
-    border: 1px solid black;
+.text-center {
+    text-align: center;
 }
 
-.register-group{
+h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    width: 100%;
+}
+
+/* All inputs and select fields */
+.form-group > input, 
+.form-fields > input, 
+.form-fields > select {
+    width: 100%; /* Makes inputs fill their container */
+    height: 3.2rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: 1px solid #ccc; /* Softer border than pure black */
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group > input:focus, 
+.form-fields > select:focus {
+    border-color: #007bff; /* Highlight color on click */
+}
+
+.register-group {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.2rem;
 }
 
-.form-fields{
+/* Side-by-side group */
+.form-fields {
     display: flex;
     gap: 1rem;
 }
 
-.form-fields > *{
-    width: 12rem;
+/* Buttons */
+.primary-btn {
+    margin-top: 0.5rem;
     height: 3rem;
-    padding: 1rem;
+    width: 100%;
     border-radius: 5px;
-    border: 1px solid black;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
 }
 
-.primary-btn{
-    margin-top: 1rem;
-    height: 2.5rem;
-    width: 25rem;
-    border-radius: 5px;
-    border: 1px solid black;
+.primary-btn:hover {
+    background-color: #0056b3;
 }
 
-.error{
-    color: red;
+.error {
+    color: #d9534f;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+span.text-center {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* For Tablets and smaller mobiles (below 480px) */
+@media (max-width: 480px) {
+    .auth-form {
+        padding: 1.5rem; /* Less padding on small screens */
+        margin: 1rem;
+        max-width: none; /* Let it fill the screen width */
+        width: auto;
+    }
+
+    .form-fields {
+        flex-direction: column; /* Stacks Gender and Phone vertically */
+        gap: 1.2rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
 }

@@ -5,18 +5,25 @@ import SideNavBar from "../components/SideNav/SideNavBar";
 import TopNavBar from "../components/TopNav/TopNavBar";
 import Home from "../routes/Home";
 import LibraryPage from "../routes/Library";
+import "./DashboardLayout.css"
 
 const DashboardLayout = () =>{
     const token = localStorage.getItem("token");
     const [userDetail, setUserDetail] = useState([]);
     const [loading, setLoading] = useState(true);
     const [books, setBooks] = useState([]);
+    const [transactions, setTransactions] = useState([]);
+    const [users, setUsers] = useState([]);
     const [count, setCount] = useState({
         total: 0,
         avaialbe: 0,
         issued: 0
-    })
+    });
+    const isAdmin = userDetail.role;
 
+    const availableBooks = books.filter(
+        (book) => book.status === "Available"
+    );
 
     // Logged in user
     const getUserDetails = async () =>{
@@ -51,21 +58,52 @@ const DashboardLayout = () =>{
             setBooks(response.data.books);
             setCount({
                 total: response.data.books.length,
-                avaialbe: availableBooks.length,
-                issued: issuedBooks.length
+                available: availableBooks.length
             })
         }catch(error){
             console.error(error.response?.data?.message);
         }
     };
 
-    const availableBooks = books.filter(
-        (book) => book.status === "Available"
-    );
 
-    const issuedBooks = books.filter(
-        (book) => book.status === "Issued"
-    );
+    // get all the list of users
+    const getAllUsers = async () =>{
+        try{
+            const response = await axios.get(`http://localhost:4000/user/`,
+                {
+                    headers:{
+                        Authorization:`Bearer ${token}`
+                    }
+                }
+            )
+            setUsers(response.data.users);
+        }catch(error){
+            console.error(error.response?.data?.message);
+        }
+    }
+    
+
+    // Get user specific and admin transactions
+    const fetchTransactions = async () =>{
+        try{
+            setLoading(true);
+
+            const endPoint = isAdmin==="admin" ? `http://localhost:4000/transactions/allTransactions`:`http://localhost:4000/transactions/mytransactions`;
+
+            const response = await axios.get(endPoint,
+                {
+                    headers:{
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+            setTransactions(response.data.transactions);
+        }catch(error){
+            console.error(error.response?.data?.message);
+        }finally{
+            setLoading(false);
+        }
+    }
 
     // for rending user
     useEffect(()=>{
@@ -78,9 +116,19 @@ const DashboardLayout = () =>{
     }, []);
 
 
+    useEffect(() => {
+        if (userDetail && userDetail.role) {
+            fetchTransactions();
+        }
+        if(userDetail && userDetail.role==="admin"){
+            getAllUsers();
+        }   
+    }, [userDetail]);
+
+
     return(
         <div className="dashboard-layout">
-            <SideNavBar/>
+            <SideNavBar isAdmin={isAdmin}/>
             <div className="dashboard-main">
                 <TopNavBar/>
                 <div className="dashboard-content">
@@ -91,7 +139,12 @@ const DashboardLayout = () =>{
                             books,
                             count,
                             loading,
-                            refreshBooks: getBooksDetails
+                            refreshBooks: getBooksDetails,
+                            transactions,
+                            isAdmin,
+                            users,
+                            refreshTransactions: fetchTransactions,
+                            refreshUser: getUserDetails
                         }}
                     />
                 </div>
