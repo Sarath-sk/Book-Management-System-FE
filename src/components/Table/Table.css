@@ -1,0 +1,29 @@
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.reusable-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.reusable-table th,
+.reusable-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.reusable-table th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+ 
+  border: 2px solid grey;
+}
+
+.empty-cell {
+  text-align: center;
+  padding: 20px;
+  color: #6b7280;
+}

@@ -1,0 +1,63 @@
+.container{
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.profile-details{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.change{
+    border: 1px solid black;
+}
+
+.card-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.profile-actions{
+    display: flex;
+    gap: 10px;
+}
+
+
+button{
+    padding: 5px;
+    text-align: center;
+}
+
+.update-user-details{
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    gap: 10px;
+}
+
+input{
+    height: 2rem;
+    padding: 5px;
+}
+
+#gender{
+    height: 2rem;
+    padding: 5px;
+}
+
+.change-password{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.error{
+    text-align: center;
+}

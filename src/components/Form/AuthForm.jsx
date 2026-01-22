@@ -23,7 +23,7 @@ const AuthForm = ({mode, onSubmit, error}) =>{
     return(
         <>
         <form onSubmit={handleSubmit} className="auth-form">
-            <h2>{isRegister?'Create an account': 'Welcome Back'}</h2>
+            <h2 className="text-center">{isRegister?'Create an account': 'Welcome Back'}</h2>
             <div className="form-group">
                 <input type="email" name="email" placeholder="Email*" value={formData.email} onChange={handleChange} required/>
             </div>
@@ -46,7 +46,7 @@ const AuthForm = ({mode, onSubmit, error}) =>{
             )}
             {error && <p className="error">{error}</p>}
             <button type="submit" className="primary-btn">{isRegister? 'Sign Up': 'Login'}</button>
-            <span>{isRegister ?(
+            <span className="text-center">{isRegister ?(
                 <>
                     Already have an account? <Link to="/login">Sign In</Link>
                 </>):(

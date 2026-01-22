@@ -5,8 +5,10 @@ import {useOutletContext } from "react-router-dom";
 
 
 const Home = () =>{
-    const {userDetail, count, loading} = useOutletContext();
+    const {userDetail, count, loading, isAdmin, users} = useOutletContext();
     const [dateTime, setDateTime] = useState(new Date());
+    const [quote, setQuote] = useState({ q: "Loading...", a: "" });
+    const [load, setLoad] = useState(false);
 
     // for rendering current time and date
     useEffect(()=>{
@@ -29,6 +31,31 @@ const Home = () =>{
         minute: '2-digit',
         hour12: true
     });
+
+    const generateQuote = async () =>{
+        setLoad(true);
+        try{
+            const proxyUrl = "https://api.allorigins.win/get?url=";
+            const targetUrl = encodeURIComponent("https://zenquotes.io/api/random");
+        
+            const response = await fetch(proxyUrl + targetUrl);
+            const data = await response.json();
+            const quoteArray = JSON.parse(data.contents);
+            setQuote({
+                q: quoteArray[0].q,
+                a: quoteArray[0].a
+            });
+        }catch (error) {
+            console.error("Error fetching ZenQuote:", error);
+            // setQuote({ q: "The only way to do great work is to love what you do.", a: "Steve Jobs" });
+        } finally {
+            setLoad(false);
+        }
+    }
+
+    useEffect(() => {
+        generateQuote();
+    }, []);
     
     return(
         <div className="body-box">
@@ -38,12 +65,14 @@ const Home = () =>{
                         <h3>{loading?"Loading":`Hello, ${userDetail.name.charAt(0).toUpperCase() + userDetail.name.slice(1).toLowerCase()}!`}</h3>
                         <p>{datePart} | {weekdayPart} {timePart}</p>
                     </div>
-                </div> 
+                </div>
+                <div className="quote-card">
+                    <h4>{quote.q}</h4>
+                    <p>-{quote.a}</p>
+                </div>
                 <div className="cards-section">
-                    <Cards image="/Total_books.jpg" count={count.total} title="Total Books" altTitle="Total Books"/>
-                    <Cards image={"chdb"} count={count.issued} title={"Total Issued"}/>
-                    <Cards image={"chdb"} count={count.avaialbe} title={"Available Books"}/>
-                    <Cards image={"chdb"} count={5} title={"Listed Categories"}/>
+                    <Cards image="/TotalBooks.png" count={count.total} title="Total Books" altTitle="Total Books"/>
+                    {isAdmin==="admin" && <Cards image="/users.png" count={users.length} title={"Total Users"}/>}
                 </div>
             </div>
             
