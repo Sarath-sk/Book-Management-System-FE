@@ -17,15 +17,14 @@
 
 .cards-section {
   display: grid;
-  /* repeat(auto-fill) makes cards stay on the left until a row is full */
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
-  width: 100%;
+  /* width: 100%; */
 }
 
 .cards-section > *{
     background-color: white;
-    padding: 2rem;
+    padding: 1rem;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     border-radius: 5px;
     cursor: pointer;

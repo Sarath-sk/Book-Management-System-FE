@@ -21,16 +21,35 @@ body {
     color: white;
     border-radius: 5px;
     cursor: pointer;
+    border: none;
+    transition: background 0.3s ease;
+    padding: 10px;
+}
+
+.primary-btn:hover {
+    background-color: #0056b3;
 }
 
 .seconday-btn{
-  color: #1F305E;
+  background-color: #ef4444; 
+  color: white;
   border-radius: 5px;
-  border: 1px solid #1F305E;
   cursor: pointer;
+  border: none;
+  transition: background 0.3s;
+  padding: 10px;
+}
+
+.seconday-btn:hover {
+    background-color: #dc2626;
 }
 
 *:disabled{
   background-color: grey;
   cursor: not-allowed;
+}
+
+img{
+  width: 8rem;
+  height: 12rem;
 }

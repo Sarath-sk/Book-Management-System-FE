@@ -5,12 +5,23 @@
 
 .admin-action{
     display: flex;
-    justify-content: end;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
     margin-bottom: 2rem;
+}
+
+.search-item > input{
+    width: 25rem;
+    padding: 1rem;
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: white;
 }
 
 .library-action{
     width: 8rem;
+    height: 2rem;
 }
 
 .library-content{
@@ -27,13 +38,14 @@
     align-items: center;
     align-content: center;
     background-color: white;
-    padding: 2rem;
+    padding: 1rem;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     border-radius: 5px;
 }
 
 .admin-actions{
     display: flex;
+    flex-direction: column;
     gap: 10px;
 }
 
@@ -46,4 +58,33 @@
 .delete-modal > *{
     width: 8rem;
     margin: 0;
+}
+
+.no-results{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+}
+
+.book-card{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.content-wrapper{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.book-info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+    text-align: center;
 }
