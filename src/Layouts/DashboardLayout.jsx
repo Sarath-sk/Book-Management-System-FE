@@ -45,6 +45,9 @@ const DashboardLayout = () =>{
         }
     };
 
+
+    
+
     // Get the list of books
     const getBooksDetails = async () =>{
         try{
@@ -111,6 +114,7 @@ const DashboardLayout = () =>{
         const loadData = async () =>{
             await getUserDetails();
             await getBooksDetails();
+            
         };
         loadData();
     }, []);

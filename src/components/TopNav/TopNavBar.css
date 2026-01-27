@@ -33,21 +33,6 @@
     color: #1E293B;
 }
 
-.seconday-btn {
-    width: 6rem;
-    height: 2.5rem;
-    cursor: pointer;
-    background-color: #ef4444; /* Standard logout red */
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-weight: bold;
-    transition: background 0.3s;
-}
-
-.seconday-btn:hover {
-    background-color: #dc2626;
-}
 
 .logo{
     width: 4rem;
